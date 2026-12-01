@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o NightCityAlarm.zip -d proj
+        run: unzip -o "NightCityAlarm (2).zip" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
