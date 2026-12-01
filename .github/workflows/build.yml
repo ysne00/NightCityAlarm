@@ -12,7 +12,7 @@ jobs:
           fetch-depth: 0
       - name: Unzip project
         run: |
-          f=$(git log --diff-filter=AM --name-only --pretty=format: -- 'NightCityAlarm.zip' 'NightCityAlarm (*.zip)' | grep -v '^$' | head -1)
+          f=$(git log --diff-filter=AM --name-only --pretty=format: -- 'NightCityAlarm*.zip' | grep -v debug | grep -v '^$' | head -1)
           echo "Using: $f"
           unzip -o "$f" -d proj
       - uses: actions/setup-java@v4
