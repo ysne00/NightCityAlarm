@@ -8,8 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Unzip project
-        run: unzip -o "NightCityAlarm (2).zip" -d proj
+        run: |
+          f=$(git log --diff-filter=AM --name-only --pretty=format: -- 'NightCityAlarm.zip' 'NightCityAlarm (*.zip)' | grep -v '^$' | head -1)
+          echo "Using: $f"
+          unzip -o "$f" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
